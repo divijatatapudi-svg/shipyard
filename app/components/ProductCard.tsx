@@ -1,9 +1,10 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "../data/products";
 
 type ProductCardProps = {
   product: Product;
+  priority?: boolean;
 };
 
 const currencyFormatter = new Intl.NumberFormat("en-US", {
@@ -12,17 +13,18 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, priority = false }: ProductCardProps) {
   return (
     <Link className="product-card" href={`/products/${product.id}`} aria-label={`View ${product.name}`}>
       <div className="product-card__image-wrap">
         <Image
           className="product-card__image"
-          src={product.image}
+          src={`/shipyard${product.image}`}
           alt={`${product.name} by ${product.brand}`}
           width={720}
           height={540}
           sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 25vw"
+          priority={priority}
         />
       </div>
       <div className="product-card__top">

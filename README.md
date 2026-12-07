@@ -34,3 +34,27 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ShipYard Part 3 — Live site
+
+**Live website:** https://divijatatapudi-svg.github.io/shipyard/
+
+**Lighthouse Mobile Performance:** Pending measurement on the deployed website. Update this line with the real measured score after running Chrome DevTools Lighthouse in Mobile mode, and add the report screenshot to the Part 3 pull request. No score is claimed before measurement.
+
+### Run locally
+
+```bash
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000/shipyard/.
+
+### Production checks
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+The static export is generated in `out/`.
