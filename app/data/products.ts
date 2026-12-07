@@ -22,7 +22,7 @@ export const products: Product[] = [
     availability: "In stock",
     material: "Recycled mesh",
     rating: 4.8,
-    image: "/products/wave-runner.jpg",
+    image: "/products/wave-runner.webp",
   },
   {
     id: "harbor-tote",
@@ -34,7 +34,7 @@ export const products: Product[] = [
     availability: "In stock",
     material: "Waxed canvas",
     rating: 4.7,
-    image: "/products/harbor-tote.jpg",
+    image: "/products/harbor-tote.webp",
   },
   {
     id: "tide-watch",
@@ -46,7 +46,7 @@ export const products: Product[] = [
     availability: "Low stock",
     material: "Stainless steel",
     rating: 4.9,
-    image: "/products/tide-watch.jpg",
+    image: "/products/tide-watch.webp",
   },
   {
     id: "dock-lamp",
@@ -58,7 +58,7 @@ export const products: Product[] = [
     availability: "In stock",
     material: "Powder-coated aluminum",
     rating: 4.6,
-    image: "/products/dock-lamp.jpg",
+    image: "/products/dock-lamp.webp",
   },
   {
     id: "deck-backpack",
@@ -70,7 +70,7 @@ export const products: Product[] = [
     availability: "In stock",
     material: "Ripstop nylon",
     rating: 4.8,
-    image: "/products/deck-backpack.jpg",
+    image: "/products/deck-backpack.webp",
   },
   {
     id: "ocean-speaker",
@@ -82,7 +82,7 @@ export const products: Product[] = [
     availability: "In stock",
     material: "Recycled ABS",
     rating: 4.7,
-    image: "/products/ocean-speaker.jpg",
+    image: "/products/ocean-speaker.webp",
   },
   {
     id: "coastal-bottle",
@@ -94,7 +94,7 @@ export const products: Product[] = [
     availability: "In stock",
     material: "Double-wall stainless steel",
     rating: 4.9,
-    image: "/products/coastal-bottle.jpg",
+    image: "/products/coastal-bottle.webp",
   },
   {
     id: "sailor-sunglasses",
@@ -106,7 +106,7 @@ export const products: Product[] = [
     availability: "In stock",
     material: "TR90 polymer",
     rating: 4.8,
-    image: "/products/sailor-sunglasses.jpg",
+    image: "/products/sailor-sunglasses.webp",
   },
 ];
 
