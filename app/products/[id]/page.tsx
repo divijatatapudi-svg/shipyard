@@ -1,6 +1,9 @@
+﻿import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
+import ReviewsLoader from "./ReviewsLoader";
 
 const currencyFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -8,15 +11,37 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
+type ProductPageProps = {
+  params: Promise<{ id: string }>;
+};
+
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
 }
 
-export default async function ProductPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  if (!product) {
+    return {
+      title: "Product not found | ShipYard",
+      description: "This product could not be found in the ShipYard collection.",
+    };
+  }
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.description,
+    openGraph: {
+      title: `${product.name} | ShipYard`,
+      description: product.description,
+      images: [{ url: product.image, alt: `${product.name} product photograph` }],
+    },
+  };
+}
+
+export default async function ProductPage({ params }: ProductPageProps) {
   const { id } = await params;
   const product = getProduct(id);
 
@@ -27,10 +52,17 @@ export default async function ProductPage({
   return (
     <main className="detail-page">
       <div className="detail-shell">
-        <Link className="back-link" href="/">← Back to collection</Link>
+        <Link className="back-link" href="/">â† Back to collection</Link>
         <article className="detail-card">
-          <div className="detail-visual" aria-label={`${product.name} product category`}>
-            <span>{product.category}</span>
+          <div className="detail-image-wrap">
+            <Image
+              className="detail-image"
+              src={product.image}
+              alt={`${product.name} by ${product.brand}`}
+              width={1200}
+              height={900}
+              sizes="(max-width: 720px) 100vw, 50vw"
+            />
           </div>
           <div className="detail-content">
             <p className="detail-brand">{product.brand}</p>
@@ -46,6 +78,7 @@ export default async function ProductPage({
             </dl>
           </div>
         </article>
+        <ReviewsLoader />
       </div>
     </main>
   );

@@ -1,3 +1,4 @@
+﻿import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "../data/products";
 
@@ -14,7 +15,17 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
 export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Link className="product-card" href={`/products/${product.id}`} aria-label={`View ${product.name}`}>
-      <div className="product-card__top" aria-hidden="true">
+      <div className="product-card__image-wrap">
+        <Image
+          className="product-card__image"
+          src={product.image}
+          alt={`${product.name} by ${product.brand}`}
+          width={720}
+          height={540}
+          sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 25vw"
+        />
+      </div>
+      <div className="product-card__top">
         <span>{product.category}</span>
         <span className="product-card__availability">{product.availability}</span>
       </div>
@@ -24,7 +35,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p className="product-card__description">{product.description}</p>
         <div className="product-card__footer">
           <strong>{currencyFormatter.format(product.price)}</strong>
-          <span>View details <span aria-hidden="true">→</span></span>
+          <span>View details <span aria-hidden="true">â†’</span></span>
         </div>
       </div>
     </Link>

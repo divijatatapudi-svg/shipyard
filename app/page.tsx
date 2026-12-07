@@ -1,6 +1,17 @@
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
+
+export const metadata: Metadata = {
+  title: "ShipYard | Explore Coastal Products",
+  description:
+    "Explore ShipYard's collection of coastal footwear, bags, accessories, home goods, and everyday essentials.",
+  openGraph: {
+    title: "ShipYard | Explore Coastal Products",
+    description: "Thoughtfully chosen gear for life along the water.",
+  },
+};
 
 export default function Home() {
   return (
@@ -17,17 +28,15 @@ export default function Home() {
           </nav>
         </div>
       </header>
-
       <main>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-inner">
             <p className="eyebrow">Coastal essentials, thoughtfully chosen</p>
             <h1 id="hero-title">Gear for life along the water.</h1>
             <p>Built for mornings at the marina, weekends outdoors, and every everyday journey in between.</p>
-            <a className="hero-link" href="#catalog">Explore the collection <span aria-hidden="true">↓</span></a>
+            <a className="hero-link" href="#catalog">Explore the collection <span aria-hidden="true">â†“</span></a>
           </div>
         </section>
-
         <section className="catalog" id="catalog" aria-labelledby="catalog-title">
           <div className="section-heading">
             <div>
@@ -43,11 +52,10 @@ export default function Home() {
           </div>
         </section>
       </main>
-
       <footer className="site-footer">
         <Link className="brand brand--footer" href="/">ShipYard</Link>
         <p>Coastal goods for everyday adventures.</p>
-        <p>© 2026 ShipYard</p>
+        <p>Â© 2026 ShipYard</p>
       </footer>
     </>
   );
