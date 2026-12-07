@@ -516,3 +516,51 @@ body {
   .reviews-heading { align-items: start; flex-direction: column; }
   .reviews-list { grid-template-columns: 1fr; }
 }
+
+/* Part 3: resilient route states */
+.route-state {
+  display: grid;
+  min-height: 55vh;
+  place-items: center;
+  padding: 48px 20px;
+  background: #f5f8fa;
+}
+.route-state__card {
+  width: min(100%, 620px);
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid var(--border, #dce5eb);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(9, 43, 70, .07);
+}
+.route-state__card h1 {
+  margin: 12px 0;
+  color: var(--navy, #092b46);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+.route-state__message { color: #536575; }
+.route-state__skeleton {
+  width: 78%;
+  height: 14px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: #e8eef2;
+  animation: shipyard-pulse 1.4s ease-in-out infinite;
+}
+.route-state__skeleton--title { width: 58%; height: 30px; margin-top: 28px; }
+.route-state__skeleton--short { width: 42%; }
+.route-state__button {
+  margin-top: 18px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--navy, #092b46);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.route-state__button:focus-visible { outline: 3px solid #46a4c7; outline-offset: 3px; }
+@keyframes shipyard-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .route-state__skeleton { animation: none; } }

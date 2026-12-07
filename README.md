@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShipYard — Coastal Product Storefront
+
+A responsive product catalogue built with Next.js and TypeScript, featuring coastal and outdoor essentials.
+
+## Live Website
+
+https://divijatatapudi-svg.github.io/shipyard/
+
+## Features
+
+- Responsive product catalogue with 8 products.
+- Reusable ProductCard component.
+- Dynamic product detail pages.
+- Static generation with generateStaticParams.
+- Optimized local product images using next/image.
+- Locally optimized fonts using next/font.
+- Lazy-loaded Reviews component.
+- Page-specific metadata.
+- Loading, error and not-found states.
+- GitHub Pages deployment using GitHub Actions.
+
+## Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- CSS
+- next/image
+- next/font
+- GitHub Actions
+- GitHub Pages
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository:
 
 ```bash
+git clone https://github.com/divijatatapudi-svg/shipyard.git
+cd shipyard
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+### Production checks
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The static export is generated in `out/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Lighthouse Mobile Results
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Performance: 96/100
+- Accessibility: 95/100
+- Best Practices: 100/100
+- SEO: 100/100
 
-## Learn More
+First Contentful Paint: 1.0s
+Largest Contentful Paint: 1.9s
 
-To learn more about Next.js, take a look at the following resources:
+## Public Links
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Repository: https://github.com/divijatatapudi-svg/shipyard
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Live Website: https://divijatatapudi-svg.github.io/shipyard/

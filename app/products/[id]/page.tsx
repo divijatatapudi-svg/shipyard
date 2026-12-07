@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     openGraph: {
       title: `${product.name} | ShipYard`,
       description: product.description,
-      images: [{ url: product.image, alt: `${product.name} product photograph` }],
+      images: [{ url: `/shipyard${product.image}`, alt: `${product.name} product photograph` }],
     },
   };
 }
@@ -57,11 +57,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <div className="detail-image-wrap">
             <Image
               className="detail-image"
-              src={product.image}
+              src={`/shipyard${product.image}`}
               alt={`${product.name} by ${product.brand}`}
               width={1200}
               height={900}
               sizes="(max-width: 720px) 100vw, 50vw"
+              priority
             />
           </div>
           <div className="detail-content">
