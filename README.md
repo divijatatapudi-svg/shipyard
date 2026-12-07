@@ -49,3 +49,19 @@ npm run build
 ```
 
 The static export is generated in `out/`.
+
+## Lighthouse Mobile Results
+
+- Performance: 96/100
+- Accessibility: 95/100
+- Best Practices: 100/100
+- SEO: 100/100
+
+First Contentful Paint: 1.0s
+Largest Contentful Paint: 1.9s
+
+## Public Links
+
+Repository: https://github.com/divijatatapudi-svg/shipyard
+
+Live Website: https://divijatatapudi-svg.github.io/shipyard/
